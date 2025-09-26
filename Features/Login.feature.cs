@@ -106,10 +106,10 @@ this.ScenarioInitialize(scenarioInfo);
  await testRunner.GivenAsync("user is on login page", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
 #line 15
- await testRunner.WhenAsync("enters username and password", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+ await testRunner.WhenAsync("enters username \"standard_user\" and password \"secret_sauce\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
 #line 16
- await testRunner.ThenAsync("user should be logged in", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+ await testRunner.ThenAsync("user should be logged in and text \'Products\' is displayed", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
 #line 17
  await testRunner.AndAsync("the total product count 6", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");

@@ -1,5 +1,13 @@
-global using Reqnroll;
-global using OpenQA.Selenium.Chrome;
-global using OpenQA.Selenium;
-global using Reqnroll;
+global using FluentAssertions;
 global using NUnit.Framework;
+global using OpenQA.Selenium;
+global using OpenQA.Selenium.Edge;
+global using OpenQA.Selenium.Support.UI;
+global using Reqnroll;
+global using ReqnrolProjectSeptemberBatch2025.Config;
+global using ReqnrolProjectSeptemberBatch2025.Drivers;
+global using ReqnrolProjectSeptemberBatch2025.Extensions;
+global using ReqnrolProjectSeptemberBatch2025.Models;
+global using ReqnrolProjectSeptemberBatch2025.POM;
+global using SeleniumExtras.WaitHelpers;
+global using System.Collections.ObjectModel;

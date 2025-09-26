@@ -84,15 +84,17 @@ namespace ReqnrolProjectSeptemberBatch2025.Features
         }
         
         [NUnit.Framework.TestAttribute()]
-        [NUnit.Framework.DescriptionAttribute("Add product to basket")]
+        [NUnit.Framework.DescriptionAttribute("Add product to cart")]
         [NUnit.Framework.CategoryAttribute("Smoke")]
-        public async System.Threading.Tasks.Task AddProductToBasket()
+        [NUnit.Framework.CategoryAttribute("Regression")]
+        public async System.Threading.Tasks.Task AddProductToCart()
         {
             string[] tagsOfScenario = new string[] {
-                    "Smoke"};
+                    "Smoke",
+                    "Regression"};
             System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Add product to basket", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 15
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Add product to cart", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 22
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
             if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
@@ -102,16 +104,16 @@ this.ScenarioInitialize(scenarioInfo);
             else
             {
                 await this.ScenarioStartAsync();
-#line 16
+#line 23
  await testRunner.GivenAsync("user is on login page", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 17
- await testRunner.WhenAsync("enters username and password", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line 24
+ await testRunner.WhenAsync("enters username \"standard_user\" and password \"secret_sauce\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 18
- await testRunner.ThenAsync("user should be logged in", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line 25
+ await testRunner.ThenAsync("user should be logged in and text \'Products\' is displayed", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
-#line 19
+#line 26
  await testRunner.AndAsync("the total product count 6", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
                 global::Reqnroll.Table table1 = new global::Reqnroll.Table(new string[] {
@@ -120,11 +122,58 @@ this.ScenarioInitialize(scenarioInfo);
                 table1.AddRow(new string[] {
                             "Sauce Labs Bike Light",
                             "Sauce Labs Onesie"});
-#line 28
+#line 27
  await testRunner.AndAsync("user add the following amount of products", ((string)(null)), table1, "And ");
 #line hidden
-#line 31
+#line 30
  await testRunner.ThenAsync("product count is 2", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [NUnit.Framework.TestAttribute()]
+        [NUnit.Framework.DescriptionAttribute("Add product to cart 2")]
+        [NUnit.Framework.CategoryAttribute("Regression")]
+        public async System.Threading.Tasks.Task AddProductToCart2()
+        {
+            string[] tagsOfScenario = new string[] {
+                    "Regression"};
+            System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Add product to cart 2", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 33
+this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 34
+ await testRunner.GivenAsync("user is on login page", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+#line hidden
+#line 35
+ await testRunner.WhenAsync("enters username \"standard_user\" and password \"secret_sauce\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line hidden
+#line 36
+ await testRunner.ThenAsync("user should be logged in and text \'Products\' is displayed", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line hidden
+#line 37
+ await testRunner.AndAsync("the total product count 6", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 38
+ await testRunner.WhenAsync("user add product \'Sauce Labs Bike Light\' to basket", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line hidden
+#line 39
+ await testRunner.AndAsync("user add product \'Sauce Labs Onesie\' to basket", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 40
+ await testRunner.AndAsync("user add product \'Test.allTheThings() T-Shirt (Red)\' to basket", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 41
+ await testRunner.ThenAsync("product count is 3", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

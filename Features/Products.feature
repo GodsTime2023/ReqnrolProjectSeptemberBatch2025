@@ -10,22 +10,32 @@ But: Negative step
 
 Rule: Discription (Condition) - Country Uk or Us
 
+	    //TODO: Read url from json - (Done)
+        //Run test via terminal - (Done)
+        //POM - (Done)
+        //Extension methods - (Done)
+        //DataTransformation - (Pending)
+        //GIT - (Pending)
+        //CI/CD - (Pending)
 
-@Smoke
-Scenario: Add product to basket
+@Smoke @Regression
+Scenario: Add product to cart
 	Given user is on login page
-	When enters username and password
-	Then user should be logged in
+	When enters username "standard_user" and password "secret_sauce"
+	Then user should be logged in and text 'Products' is displayed
 	And the total product count 6
-	#When user add product 'Sauce Labs Bike Light' to basket
-	#And user add product 'Sauce Labs Onesie' to basket
-	#And user add product 'Test.allTheThings() T-Shirt (Red)' to basket
-	#When user adds the following products
-	#| productName                       |
-	#| Sauce Labs Bike Light             |
-	#| Sauce Labs Onesie                 |
-	#| Test.allTheThings() T-Shirt (Red) |
 	And user add the following amount of products
 	| product1              | product2          |
 	| Sauce Labs Bike Light | Sauce Labs Onesie |
 	Then product count is 2
+
+@Regression
+Scenario: Add product to cart 2
+	Given user is on login page
+	When enters username "standard_user" and password "secret_sauce"
+	Then user should be logged in and text 'Products' is displayed
+	And the total product count 6
+	When user add product 'Sauce Labs Bike Light' to basket
+	And user add product 'Sauce Labs Onesie' to basket
+	And user add product 'Test.allTheThings() T-Shirt (Red)' to basket
+	Then product count is 3

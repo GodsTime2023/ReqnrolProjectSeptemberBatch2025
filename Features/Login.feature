@@ -12,6 +12,6 @@ Rule: Specificing conditions (Must be a valid cred)
 @Login
 Scenario: Valid login test 1
 	Given user is on login page
-	When enters username and password
-	Then user should be logged in
+	When enters username "standard_user" and password "secret_sauce"
+	Then user should be logged in and text 'Products' is displayed
 	And the total product count 6

@@ -1,35 +1,26 @@
-using OpenQA.Selenium.Edge;
-using Reqnroll;
-
 namespace ReqnrolProjectSeptemberBatch2025.BaseHooks
 {
     [Binding]
-    public class Hooks
+    public class Hooks : DriverContext
     {
-        public IWebDriver driver;
-        //Context Injection
-        //ScenarioContext
         ScenarioContext context;
-        //IObjectContainer
-        //IcontextManager
-        public Hooks(ScenarioContext context) //Constructor - public Hooks
+        public Hooks(ScenarioContext context) 
         {
             this.context = context;
         }
 
         [BeforeScenario()]
-        public void FirstBeforeScenario()
+        public void FirstBeforeScenario() 
         {
-            //Initializer
-            driver = new EdgeDriver();
-            driver.Manage().Window.Maximize();
+            EdgeOptions option = new EdgeOptions();
+            option.AddArgument("--start-maximized");
+            driver = new EdgeDriver(option);
             context.Add("mydriver", driver);
         }
 
         [AfterScenario]
-        public void AfterScenario()
+        public void AfterScenario() 
         {
-            //Shutdown the browser
             driver.Quit();
         }
     }

@@ -38,10 +38,10 @@ namespace ReqnrolProjectSeptemberBatch2025.StepDefinitions
             Assert.That(productName, Is.EqualTo(text)); //Nunit assertion
         }
 
-        [Then("the total product count {int}")]
-        public void ThenTheTotalProductCount(int expectedProductCount)
+        [Then("the total product count {string}")]
+        public void ThenTheTotalProductCount(string expectedProductCount)
         {
-            Assert.That(productPage.GetProductCount(), Is.EqualTo(expectedProductCount));  
+            Assert.That(productPage.GetProductCount().ToString(), Is.EqualTo(expectedProductCount));  
         }
 
         [When("user add product {string} to basket")]

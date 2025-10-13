@@ -114,7 +114,7 @@ this.ScenarioInitialize(scenarioInfo);
  await testRunner.ThenAsync("user should be logged in and text \'Products\' is displayed", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
 #line 26
- await testRunner.AndAsync("the total product count 6", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+ await testRunner.AndAsync("the total product count \'6\'", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
                 global::Reqnroll.Table table1 = new global::Reqnroll.Table(new string[] {
                             "product1",
@@ -126,7 +126,7 @@ this.ScenarioInitialize(scenarioInfo);
  await testRunner.AndAsync("user add the following amount of products", ((string)(null)), table1, "And ");
 #line hidden
 #line 30
- await testRunner.ThenAsync("product count is 2", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+ await testRunner.ThenAsync("product count is 3", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -161,7 +161,7 @@ this.ScenarioInitialize(scenarioInfo);
  await testRunner.ThenAsync("user should be logged in and text \'Products\' is displayed", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
 #line 37
- await testRunner.AndAsync("the total product count 6", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+ await testRunner.AndAsync("the total product count \'6\'", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 38
  await testRunner.WhenAsync("user add product \'Sauce Labs Bike Light\' to basket", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
@@ -173,6 +173,53 @@ this.ScenarioInitialize(scenarioInfo);
  await testRunner.AndAsync("user add product \'Test.allTheThings() T-Shirt (Red)\' to basket", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 41
+ await testRunner.ThenAsync("product count is 3", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [NUnit.Framework.TestAttribute()]
+        [NUnit.Framework.DescriptionAttribute("Add product to cart 3")]
+        [NUnit.Framework.CategoryAttribute("Regression")]
+        public async System.Threading.Tasks.Task AddProductToCart3()
+        {
+            string[] tagsOfScenario = new string[] {
+                    "Regression"};
+            System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Add product to cart 3", null, tagsOfScenario, argumentsOfScenario, featureTags);
+#line 44
+this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 45
+ await testRunner.GivenAsync("user is on login page", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+#line hidden
+#line 46
+ await testRunner.WhenAsync("enters username \"standard_user\" and password \"secret_sauce\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line hidden
+#line 47
+ await testRunner.ThenAsync("user should be logged in and text \'Products\' is displayed", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line hidden
+#line 48
+ await testRunner.AndAsync("the total product count \'5\'", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 49
+ await testRunner.WhenAsync("user add product \'Sauce Labs Bike Light\' to basket", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line hidden
+#line 50
+ await testRunner.AndAsync("user add product \'Sauce Labs Onesie\' to basket", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 51
+ await testRunner.AndAsync("user add product \'Test.allTheThings() T-Shirt (Red)\' to basket", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+#line hidden
+#line 52
  await testRunner.ThenAsync("product count is 3", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }

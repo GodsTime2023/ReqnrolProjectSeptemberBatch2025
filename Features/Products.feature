@@ -23,18 +23,18 @@ Scenario: Add product to cart
 	Given user is on login page
 	When enters username "standard_user" and password "secret_sauce"
 	Then user should be logged in and text 'Products' is displayed
-	And the total product count 6
+	And the total product count '6'
 	And user add the following amount of products
 	| product1              | product2          |
 	| Sauce Labs Bike Light | Sauce Labs Onesie |
-	Then product count is 2
+	Then product count is 3
 
 @Regression
 Scenario: Add product to cart 2
 	Given user is on login page
 	When enters username "standard_user" and password "secret_sauce"
 	Then user should be logged in and text 'Products' is displayed
-	And the total product count 6
+	And the total product count '6'
 	When user add product 'Sauce Labs Bike Light' to basket
 	And user add product 'Sauce Labs Onesie' to basket
 	And user add product 'Test.allTheThings() T-Shirt (Red)' to basket
@@ -45,7 +45,7 @@ Scenario: Add product to cart 3
 	Given user is on login page
 	When enters username "standard_user" and password "secret_sauce"
 	Then user should be logged in and text 'Products' is displayed
-	And the total product count 6
+	And the total product count '6'
 	When user add product 'Sauce Labs Bike Light' to basket
 	And user add product 'Sauce Labs Onesie' to basket
 	And user add product 'Test.allTheThings() T-Shirt (Red)' to basket

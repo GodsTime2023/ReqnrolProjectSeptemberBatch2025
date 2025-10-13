@@ -112,7 +112,7 @@ this.ScenarioInitialize(scenarioInfo);
  await testRunner.ThenAsync("user should be logged in and text \'Products\' is displayed", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
 #line 17
- await testRunner.AndAsync("the total product count 6", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+ await testRunner.AndAsync("the total product count \'6\'", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
